@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project hub</title>
+<meta name="claude:search" content="A project hub page with three clickable cards centered over a slowly drifting dot grid that lights up where soft glows pass. Each card opens a prototype in a new tab: Aerial Titans Customer Journey, IronModus Admin Dashboard or IronModus Landing Page. Frosted glass cards with line icons, plus a comment button for pinned feedback, like a launcher or portfolio index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap">
+<style>
+/* Neutral base, one cobalt accent, a dot plate lit by slow moving glows */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f4f1,#0d1016);
+  --ink:light-dark(#14161b,#eef0f5);
+  --mut:light-dark(#5b606b,#9ba2b0);
+  --acc:light-dark(#2a3fe0,#8e9cff);
+  --dot:light-dark(rgb(20 22 27 / .17),rgb(238 240 245 / .11));
+  --glow:light-dark(rgb(42 63 224 / .15),rgb(98 116 255 / .2));
+  --lit:light-dark(rgb(42 63 224 / .8),rgb(142 156 255 / .85));
+  --glass:light-dark(rgb(255 255 255 / .56),rgb(24 28 38 / .52));
+  --line:light-dark(rgb(20 22 27 / .08),rgb(255 255 255 / .08));
+  --hi:light-dark(rgb(255 255 255 / .95),rgb(255 255 255 / .07));
+  --chip:light-dark(rgb(255 255 255 / .75),rgb(255 255 255 / .04));
+  --chip-hi:light-dark(rgb(42 63 224 / .07),rgb(142 156 255 / .1));
+  --ring:light-dark(rgb(42 63 224 / .32),rgb(142 156 255 / .38));
+  --sheen:light-dark(rgb(42 63 224 / .07),rgb(142 156 255 / .09));
+  --sh1:light-dark(rgb(20 24 40 / .05),rgb(0 0 0 / .3));
+  --sh2:light-dark(rgb(20 24 40 / .22),rgb(0 0 0 / .6));
+  --gsh:light-dark(rgb(42 63 224 / .3),rgb(80 96 255 / .38));
+  --ease:cubic-bezier(.22,1,.36,1);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Background: dot plate, slow glows, grain */
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;animation:fade 1.6s var(--ease) both}
+.bg>div{position:absolute;inset:0}
+.bg i{position:absolute;left:50%;top:50%;width:62vmax;height:62vmax;margin:-31vmax 0 0 -31vmax;border-radius:50%;will-change:transform}
+.bg .g2{width:46vmax;height:46vmax;margin:-23vmax 0 0 -23vmax}
+.wash i{background:radial-gradient(closest-side,var(--glow),transparent)}
+.dots{background:radial-gradient(circle,var(--dot) 1px,transparent 1.5px) 50% 50%/22px 22px;-webkit-mask:radial-gradient(ellipse 80% 75% at 50% 50%,#000 35%,transparent 100%);mask:radial-gradient(ellipse 80% 75% at 50% 50%,#000 35%,transparent 100%)}
+.lit{-webkit-mask:radial-gradient(circle,#000 1.15px,transparent 1.65px) 50% 50%/22px 22px;mask:radial-gradient(circle,#000 1.15px,transparent 1.65px) 50% 50%/22px 22px}
+.lit i{background:radial-gradient(closest-side,var(--lit),transparent)}
+.grain{background:var(--noise);opacity:.06}
+.g1{animation:d1 34s ease-in-out infinite alternate}
+.g2{animation:d2 42s ease-in-out infinite alternate}
+@keyframes d1{from{transform:translate(-34vw,-26vh)}to{transform:translate(28vw,24vh)}}
+@keyframes d2{from{transform:translate(32vw,-24vh)}to{transform:translate(-30vw,26vh)}}
+@keyframes fade{from{opacity:0}}
+
+/* Cards */
+main{position:relative;width:100%;max-width:1100px;padding:56px clamp(20px,5vw,48px)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid li{display:flex;animation:rise .7s var(--ease) both;animation-delay:calc(180ms + var(--i) * 110ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card{position:relative;isolation:isolate;overflow:hidden;flex:1;display:grid;grid-template:"ic ." 1fr "tx ar" auto / minmax(0,1fr) auto;align-items:end;gap:16px;min-height:236px;padding:24px 24px 22px;border-radius:22px;color:var(--ink);text-decoration:none;background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),0 1px 2px var(--sh1),0 28px 50px -32px var(--sh2);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);transition:transform .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);-webkit-tap-highlight-color:transparent}
+.card::before,.card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
+.card::before{background:var(--noise);opacity:.14}
+.card::after{background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),var(--sheen),transparent 70%);opacity:0;transition:opacity .45s var(--ease)}
+.card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ic{grid-area:ic;align-self:start;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--chip);border:1px solid var(--line);transition:color .45s var(--ease),background-color .45s var(--ease),border-color .45s var(--ease)}
+.tx{grid-area:tx;display:grid;gap:3px}
+.t{font-size:clamp(18px,.5vw + 14px,21px);font-weight:650;letter-spacing:-.018em;line-height:1.2}
+.s{font-size:14.5px;font-weight:500;color:var(--mut);line-height:1.35}
+.ar{grid-area:ar;display:grid;place-items:center;width:28px;height:28px;color:var(--acc);transition:transform .45s var(--ease)}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.card:focus-visible{transform:translateY(-4px);border-color:var(--ring);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring),0 32px 60px -30px var(--gsh)}
+.card:focus-visible::after{opacity:1}
+.card:focus-visible .ic{color:var(--acc);background:var(--chip-hi);border-color:var(--ring)}
+.card:focus-visible .ar{transform:translate(3px,-3px)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-4px);border-color:var(--ring);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring),0 32px 60px -30px var(--gsh)}
+  .card:hover::after{opacity:1}
+  .card:hover .ic{color:var(--acc);background:var(--chip-hi);border-color:var(--ring)}
+  .card:hover .ar{transform:translate(3px,-3px)}
+}
+.card:active{transform:translateY(-2px)}
+
+/* Tablet and mobile: stacked, full width */
+@media (max-width:880px){
+  main{padding-block:40px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .card{grid-template:"ic tx ar" auto / auto minmax(0,1fr) auto;align-items:center;min-height:100px;padding:20px 22px;border-radius:20px}
+  .ic{align-self:center}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card:hover,.card:focus-visible,.card:active{transform:none}
+  .card:hover .ar,.card:focus-visible .ar{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="wash"><i class="g1"></i><i class="g2"></i></div>
+  <div class="dots"></div>
+  <div class="lit"><i class="g1"></i><i class="g2"></i></div>
+  <div class="grain"></div>
+</div>
+
+<main>
+  <h1 class="sr" id="hub-title">Projects</h1>
+  <nav aria-labelledby="hub-title">
+    <ul class="grid">
+
+      <li style="--i:0">
+        <a class="card" href="#" target="_blank" rel="noopener" data-link="aerialTitansCustomerJourney">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></span>
+          <span class="tx"><span class="t">Aerial Titans</span><span class="s">Customer Journey</span><span class="sr"> (opens in a new tab)</span></span>
+          <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </a>
+      </li>
+
+      <li style="--i:1">
+        <a class="card" href="#" target="_blank" rel="noopener" data-link="ironModusAdminDashboard">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>
+          <span class="tx"><span class="t">IronModus</span><span class="s">Admin Dashboard</span><span class="sr"> (opens in a new tab)</span></span>
+          <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </a>
+      </li>
+
+      <li style="--i:2">
+        <a class="card" href="#" target="_blank" rel="noopener" data-link="ironModusLandingPage">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg></span>
+          <span class="tx"><span class="t">IronModus</span><span class="s">Landing Page</span><span class="sr"> (opens in a new tab)</span></span>
+          <span class="ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+        </a>
+      </li>
+
+    </ul>
+  </nav>
+</main>
+
+<script>
+{
+  /* ===== Card links: the one place to change where each card goes =====
+     Paths are relative, so keep these files in the same folder as index.html.
+     Each card opens its prototype in a new tab. */
+  const links = {
+    aerialTitansCustomerJourney: "aerial-titans-customer-journey.html",
+    ironModusAdminDashboard: "ironmodus-admin-dashboard.html",
+    ironModusLandingPage: "ironmodus-landing-page.html"
+  };
+
+  for (const a of document.querySelectorAll("[data-link]")) {
+    a.href = links[a.dataset.link] || "#";
+  }
+
+  /* Soft highlight that follows the pointer inside a hovered card */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    for (const c of document.querySelectorAll(".card")) {
+      c.addEventListener("pointermove", e => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", e.clientX - r.left + "px");
+        c.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+    }
+  }
+}
+</script>
+
+<!-- Prototype comments: shared, pinned feedback. Backend keys live in comments.js -->
+<script src="comments.js" data-page="Project hub" data-page-id="index" data-accent="#2A3FE0" defer></script>
+</body>
+</html>
