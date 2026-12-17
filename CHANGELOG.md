@@ -1,5 +1,18 @@
 # Change log, December 17, 2026
 
+## Hub update (evening)
+
+Only `index.html` changed. The three prototypes are untouched.
+
+- **Card 1 renamed:** it now reads IronModus, Customer Journey, so all three cards say IronModus.
+- **Previews instead of icons:** the small icons are replaced by 16:10 screenshots: the Customer Journey's Get started screen, the dashboard's Applications screen and the landing page hero. They're built into `index.html` as small WebP images (about 70 KB together), so the hub stays one file.
+- **Thumbnail frame:** each thumbnail sits 10px inside the card with 12px corners, matching the card's 22px corners, and has a thin border. The title and arrow keep their 24px distance from the card edge.
+- **Hover:** the thumbnail zooms to 1.03x over 0.9s. People who ask for reduced motion don't get the zoom.
+- **Lighter glass:** the card background dropped from 56% to 36% white (dark mode from 52% to 38%), and the blur from 10px to 3px, so the dots show through faintly.
+- **Smaller screens:** on tablets the thumbnail sits beside the title, and on phones it sits on top.
+- **Keeping previews current:** the thumbnails are screenshots, so take new ones if a prototype's look changes.
+- **Re-tested:** 6 of 6 hub link checks, 48 of 48 desktop comment checks and 22 of 22 phone checks.
+
 ## Files
 
 | Before | After |
